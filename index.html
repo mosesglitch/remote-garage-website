@@ -8,223 +8,23 @@
   <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
   <link rel="preload" as="image" href="frames/frame_0001.webp" />
-  <style>
-    :root {
-      --bg: #000;              /* matches the video's night background */
-      --panel: #0b0f0e;
-      --fg: #eeeae3;
-      --muted: #a29d95;
-      --amber: #f2a541;        /* the orange glow in the video */
-      --amber-dark: #d9862a;
-      --emerald: #2fbf8f;      /* the SUV's paint, brightened for text */
-      --emerald-deep: #0c3b30;
-      --line: rgba(238,234,227,.1);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg); color: var(--fg);
-      font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-
-    /* ---------- Nav ---------- */
-    .nav {
-      position: fixed; inset: 0 0 auto 0; z-index: 20; height: 64px;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 clamp(1.25rem, 4vw, 3rem);
-      transition: background .3s, box-shadow .3s;
-    }
-    .nav.solid {
-      background: rgba(0,0,0,.82); box-shadow: 0 1px 0 var(--line);
-      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    }
-    .logo { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
-    .logo img { width: 36px; height: 36px; display: block; }
-    .logo span { font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .85rem; }
-    .logo span b { color: var(--amber); font-weight: 700; }
-    @media (max-width: 400px) { .logo span { display: none; } }
-    .nav-links { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2rem); }
-    .nav-links a:not(.cta) { text-decoration: none; font-size: .9rem; opacity: .7; }
-    .nav-links a:not(.cta):hover { opacity: 1; color: var(--amber); }
-    @media (max-width: 680px) { .nav-links a:not(.cta) { display: none; } }
-
-    .btn {
-      display: inline-flex; align-items: center; gap: .5rem; text-decoration: none;
-      font-weight: 600; font-size: .95rem; padding: .8rem 1.3rem; border-radius: 999px;
-      border: 1px solid rgba(238,234,227,.25); background: rgba(0,0,0,.35); color: var(--fg);
-      transition: background .2s, border-color .2s, color .2s;
-    }
-    .btn:hover { border-color: var(--amber); color: var(--amber); }
-    .btn.primary { background: var(--amber); border-color: var(--amber); color: #1a1208; }
-    .btn.primary:hover { background: #ffb95c; color: #1a1208; }
-    .btn svg { width: 18px; height: 18px; flex: none; }
-    .nav .btn { padding: .55rem 1.05rem; font-size: .88rem; }
-
-    /* ---------- Scroll animation ---------- */
-    .scrolly { position: relative; height: 500vh; }
-    @media (orientation: portrait) { .scrolly { height: 300vh; } }
-    .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-    #frames { display: block; width: 100%; height: 100%; }
-
-    .caption {
-      position: absolute; left: clamp(1.25rem, 6vw, 5rem); top: 50%;
-      max-width: min(34rem, 42vw);
-      opacity: 0; transform: translateY(calc(-50% + 24px));
-      transition: opacity .5s ease, transform .5s ease;
-      pointer-events: none;
-    }
-    .caption.active { opacity: 1; transform: translateY(-50%); }
-    .eyebrow {
-      color: var(--emerald); font-size: .78rem; font-weight: 700;
-      letter-spacing: .2em; text-transform: uppercase; margin-bottom: .8rem;
-    }
-    .caption h1, .caption h2 {
-      font-size: clamp(2.1rem, 4.6vw, 4.1rem); line-height: 1.04; font-weight: 800; letter-spacing: -.02em;
-    }
-    .caption em { font-style: normal; color: var(--amber); }
-    .caption p { margin-top: 1rem; color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.55; }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
-    .caption.active .hero-cta { pointer-events: auto; }
-
-    @media (orientation: portrait) {
-      .caption {
-        top: var(--cap-top, auto); right: clamp(1.25rem, 6vw, 5rem);
-        max-width: 34rem; transform: translateY(24px);
-      }
-      .caption.active { transform: none; }
-      .caption h1, .caption h2 { font-size: clamp(2rem, 9vw, 3.3rem); }
-      .caption p { margin-top: .6rem; font-size: 1rem; }
-      .hero-cta { margin-top: 1.1rem; }
-      .scroll-hint { display: none; }
-      .loader { bottom: auto; top: 72px; }
-    }
-    .scroll-hint, .loader {
-      position: absolute; left: 50%; transform: translateX(-50%);
-      font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted);
-      transition: opacity .3s;
-    }
-    .scroll-hint { bottom: 1.25rem; }
-    .loader { bottom: 2.75rem; }
-    .loader.done { opacity: 0; }
-
-    /* ---------- Sections ---------- */
-    section.content {
-      padding: clamp(4rem, 10vw, 7.5rem) clamp(1.25rem, 6vw, 5rem);
-      max-width: 74rem; margin: 0 auto;
-    }
-    .section-eyebrow { color: var(--amber); font-size: .78rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin-bottom: .8rem; }
-    section.content h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); font-weight: 800; letter-spacing: -.015em; line-height: 1.1; }
-    .lead { color: var(--muted); margin-top: 1rem; max-width: 40rem; line-height: 1.65; font-size: 1.05rem; }
-
-    /* Services */
-    .services { display: grid; gap: 1px; margin-top: 3rem; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
-                grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
-    .service { background: var(--panel); padding: 1.75rem 1.5rem 1.6rem; display: flex; flex-direction: column; gap: .6rem; transition: background .25s; }
-    .service:hover { background: #111816; }
-    .service svg { width: 30px; height: 30px; color: var(--amber); margin-bottom: .4rem; }
-    .service h3 { font-size: 1.08rem; font-weight: 700; }
-    .service p { color: var(--muted); font-size: .93rem; line-height: 1.55; flex: 1; }
-    .service a { margin-top: .5rem; font-size: .88rem; font-weight: 600; color: var(--emerald); text-decoration: none; }
-    .service a:hover { color: var(--amber); }
-
-    /* How it works */
-    .steps { display: grid; gap: 1.25rem; margin-top: 3rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); counter-reset: step; }
-    .step { border-top: 1px solid var(--line); padding-top: 1.5rem; }
-    .step::before {
-      counter-increment: step; content: "0" counter(step);
-      display: block; font-size: 2.6rem; font-weight: 800; color: transparent;
-      -webkit-text-stroke: 1px var(--amber); margin-bottom: .75rem;
-    }
-    .step h3 { font-size: 1.15rem; }
-    .step p { color: var(--muted); margin-top: .5rem; line-height: 1.6; font-size: .96rem; }
-
-    /* Why us: split with the exploded SUV */
-    .split { display: grid; gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: 1fr 1fr; align-items: center; }
-    @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
-    .split figure { position: relative; border-radius: 20px; overflow: hidden; }
-    .split figure img { display: block; width: 100%; height: auto; }
-    .split figure::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 60px 30px #000; pointer-events: none; }
-    .checks { list-style: none; margin-top: 2rem; display: grid; gap: 1.1rem; }
-    .checks li { display: grid; grid-template-columns: 26px 1fr; gap: .9rem; line-height: 1.55; }
-    .checks li::before {
-      content: ""; width: 22px; height: 22px; margin-top: .1rem; border-radius: 50%;
-      background: var(--emerald-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232fbf8f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat;
-    }
-    .checks strong { display: block; }
-    .checks span { color: var(--muted); font-size: .95rem; }
-
-    /* FAQ */
-    .faq { margin-top: 2.5rem; border-top: 1px solid var(--line); }
-    .faq details { border-bottom: 1px solid var(--line); }
-    .faq summary {
-      cursor: pointer; list-style: none; padding: 1.3rem 2.5rem 1.3rem 0; position: relative;
-      font-weight: 600; font-size: 1.05rem;
-    }
-    .faq summary::-webkit-details-marker { display: none; }
-    .faq summary::after { content: "+"; position: absolute; right: .25rem; top: 50%; transform: translateY(-50%); font-size: 1.5rem; color: var(--amber); font-weight: 400; transition: transform .2s; }
-    .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
-    .faq details p { color: var(--muted); line-height: 1.65; padding: 0 2.5rem 1.4rem 0; max-width: 48rem; }
-
-    /* Contact call-to-action over the assembled SUV */
-    .cta-panel {
-      position: relative; overflow: hidden; border-radius: 24px; border: 1px solid var(--line);
-      padding: clamp(2.5rem, 6vw, 4.5rem); min-height: 26rem;
-      display: flex; flex-direction: column; justify-content: center;
-      background: #000 url("assets/suv.webp") right 0 center / auto 135% no-repeat;
-    }
-    .cta-panel::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #000 30%, rgba(0,0,0,.75) 55%, rgba(0,0,0,.1)); }
-    .cta-panel > * { position: relative; max-width: 32rem; }
-    .cta-panel p { color: var(--muted); margin-top: 1rem; line-height: 1.6; }
-    .cta-panel .hero-cta { margin-top: 2rem; }
-    @media (max-width: 700px) {
-      .cta-panel { background-position: center bottom; background-size: 120% auto; padding-bottom: 60vw; }
-      .cta-panel::before { background: linear-gradient(180deg, #000 45%, rgba(0,0,0,.2) 85%); }
-    }
-
-    /* ---------- Footer ---------- */
-    .site-footer { border-top: 1px solid var(--line); background: #050706; margin-top: 2rem; }
-    .footer-inner {
-      max-width: 74rem; margin: 0 auto; padding: 3.5rem clamp(1.25rem, 6vw, 5rem) 2rem;
-      display: grid; gap: 2.5rem; grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
-    }
-    @media (max-width: 860px) { .footer-inner { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 480px) { .footer-inner { grid-template-columns: 1fr; } }
-    .footer-brand p { color: var(--muted); margin-top: 1rem; line-height: 1.6; font-size: .93rem; max-width: 20rem; }
-    .footer-col h4 { font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--amber); margin-bottom: 1rem; }
-    .footer-col a, .footer-col span { display: block; color: var(--muted); text-decoration: none; font-size: .93rem; margin-bottom: .6rem; }
-    .footer-col a:hover { color: var(--fg); }
-    .footer-bottom {
-      max-width: 74rem; margin: 0 auto; padding: 1.25rem clamp(1.25rem, 6vw, 5rem) 2rem;
-      border-top: 1px solid var(--line); color: #6f6a63; font-size: .82rem;
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem;
-    }
-
-    /* Floating WhatsApp button */
-    .wa-float {
-      position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 30; width: 56px; height: 56px; border-radius: 50%;
-      background: #25d366; display: grid; place-items: center; box-shadow: 0 6px 24px rgba(0,0,0,.5);
-      transition: transform .2s;
-    }
-    .wa-float:hover { transform: scale(1.07); }
-    .wa-float svg { width: 30px; height: 30px; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .caption { transition: none; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Sora:wght@600..800&display=swap" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <header class="nav">
     <a class="logo" href="#" aria-label="Remote Garage home"><img src="assets/logo.svg" alt="" width="36" height="36" /><span>Remote <b>Garage</b></span></a>
-    <nav class="nav-links">
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    <nav class="nav-links" id="menu">
       <a href="#services">Services</a>
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
       <a class="btn primary cta" href="#" data-wa="">Book a mechanic</a>
     </nav>
+    <span class="progress" aria-hidden="true"></span>
   </header>
 
   <!-- Scroll-driven frame animation: the parked SUV comes apart, then goes back together -->
@@ -233,7 +33,7 @@
       <canvas id="frames" role="img" aria-label="A dark green SUV parked on a wet road at night lifts apart into its body, interior and chassis, then goes back together"></canvas>
 
       <div class="caption" data-from="0" data-to="0.16">
-        <div class="eyebrow">Mobile mechanics</div>
+        <div class="eyebrow">Mobile mechanics <span class="status" data-status hidden></span></div>
         <h1>The garage that<br /><em>comes to you</em>.</h1>
         <p>Repairs, servicing and diagnostics at your home, office or roadside. No towing, no waiting rooms.</p>
         <div class="hero-cta">
@@ -261,10 +61,23 @@
         </div>
       </div>
 
+      <canvas id="life" aria-hidden="true"></canvas>
+      <div class="spots" id="spots" aria-label="Tap a part to book that repair">
+        <a href="#" data-wa="Battery &amp; electrical" data-x="45" data-y="345" class="r"><i></i><span>Electrics</span></a>
+        <a href="#" data-wa="Diagnostics" data-x="165" data-y="550" class="r"><i></i><span>Diagnostics</span></a>
+        <a href="#" data-wa="Servicing" data-x="110" data-y="738" class="r"><i></i><span>Engine service</span></a>
+        <a href="#" data-wa="Brakes" data-x="146" data-y="848" class="r"><i></i><span>Brakes</span></a>
+        <a href="#" data-wa="Suspension &amp; steering" data-x="662" data-y="772" class="l"><i></i><span>Suspension</span></a>
+      </div>
+
       <div class="loader" id="loader">Loading 0%</div>
-      <div class="scroll-hint" id="scroll-hint">Scroll &darr;</div>
+      <div class="scroll-hint" id="scroll-hint"><span></span>Scroll</div>
     </div>
   </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track"><div><span>Diagnostics</span><span>Servicing</span><span>Brakes</span><span>Battery &amp; electrical</span><span>Suspension &amp; steering</span><span>Pre-purchase inspection</span><span>Breakdowns</span><span>Fleet maintenance</span></div><div><span>Diagnostics</span><span>Servicing</span><span>Brakes</span><span>Battery &amp; electrical</span><span>Suspension &amp; steering</span><span>Pre-purchase inspection</span><span>Breakdowns</span><span>Fleet maintenance</span></div></div>
+  </div>
 
   <section class="content" id="services">
     <div class="section-eyebrow">Services</div>
@@ -325,6 +138,7 @@
   <section class="content" id="how">
     <div class="section-eyebrow">How it works</div>
     <h2>Three steps, no garage visit</h2>
+    <div class="road" aria-hidden="true"><div class="rig" data-van></div></div>
     <div class="steps">
       <div class="step">
         <h3>Tell us the problem</h3>
@@ -387,16 +201,42 @@
   </section>
 
   <section class="content" id="contact">
-    <div class="cta-panel">
-      <div class="section-eyebrow">Book a mechanic</div>
-      <h2>Car trouble? We're on our way.</h2>
-      <p>Send us your car's make and model, what's wrong, and where it is. We'll reply with a quote and the earliest time we can be there.</p>
-      <div class="hero-cta">
-        <a class="btn primary" href="#" data-wa="">Book on WhatsApp</a>
-        <a class="btn" href="#" data-tel>Call <span data-phone-text></span></a>
+    <div class="section-eyebrow">Book a mechanic</div>
+    <h2>Car trouble? We're on our way.</h2>
+    <p class="lead">Tell us what your car is doing and we'll write the WhatsApp message for you. Send it, and we'll reply with a quote and the earliest time we can be there.</p>
+    <div class="booking">
+      <form class="planner" id="planner" onsubmit="return false">
+        <fieldset>
+          <legend>What's your car doing?</legend>
+          <div class="picks"><label><input type="checkbox" name="symptom" value="Warning light on" data-service="Diagnostics" /><span>Warning light on</span></label><label><input type="checkbox" name="symptom" value="Won&rsquo;t start" data-service="Breakdown help" /><span>Won&rsquo;t start</span></label><label><input type="checkbox" name="symptom" value="Overheating" data-service="Breakdown help" /><span>Overheating</span></label><label><input type="checkbox" name="symptom" value="Brakes squeal or grind" data-service="Brakes" /><span>Brakes squeal or grind</span></label><label><input type="checkbox" name="symptom" value="Knocking or pulling" data-service="Suspension &amp; steering" /><span>Knocking or pulling</span></label><label><input type="checkbox" name="symptom" value="Battery or lights" data-service="Battery &amp; electrical" /><span>Battery or lights</span></label><label><input type="checkbox" name="symptom" value="Due for service" data-service="Servicing" /><span>Due for service</span></label><label><input type="checkbox" name="symptom" value="Buying a used car" data-service="Pre-purchase inspection" /><span>Buying a used car</span></label></div>
+        </fieldset>
+        <p class="suggest" id="suggest" aria-live="polite">Pick all that apply.</p>
+        <div class="fields">
+          <label>Car make &amp; model<input name="car" type="text" placeholder="e.g. Toyota RAV4, 2016" /></label>
+          <label>Your name<input name="who" type="text" autocomplete="name" placeholder="Name" /></label>
+          <label class="wide">Where is the car?<input name="place" type="text" placeholder="Estate, street or landmark" /></label>
+          <label class="wide">Preferred date &amp; time<input name="when" type="datetime-local" /></label>
+        </div>
+        <button type="button" class="btn locate" id="locate">&#9673; Add my current location</button>
+      </form>
+      <div class="phone">
+        <div class="phone-head"><img src="assets/logo.svg" alt="" width="38" height="38" /><span><b>Remote Garage</b><em data-status hidden></em></span></div>
+        <div class="bubble" id="preview" aria-live="polite"></div>
+        <div class="actions">
+          <a class="btn wa" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Send on WhatsApp</a>
+          <a class="btn" href="#" data-tel>Call <span data-phone-text></span></a>
+        </div>
       </div>
     </div>
   </section>
+
+  <div class="night" aria-hidden="true">
+    <div class="moon"></div>
+    <div class="skyline"></div>
+    <div class="lamps"><i></i><i></i><i></i><i></i></div>
+    <div class="tarmac"></div>
+    <div class="rig driver" data-van></div>
+  </div>
 
   <footer class="site-footer">
     <div class="footer-inner">
@@ -435,6 +275,24 @@
     <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
   </a>
 
+  <template id="van">
+    <svg viewBox="0 0 150 84">
+      <path class="beam" fill="url(#beam)" d="M138 52L240 34v40z"/>
+      <defs><linearGradient id="beam"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></linearGradient></defs>
+      <g class="chassis">
+        <path fill="#0f4a3b" stroke="#2fbf8f" stroke-width="1.5" d="M8 20q0-8 8-8h80q6 0 10 5l16 20 14 5q4 2 4 7v14H8z"/>
+        <path fill="#bfe3f2" d="M94 19h6l15 19H94z"/>
+        <path fill="#f2a541" d="M8 46h84v5H8z"/>
+        <path fill="none" stroke="#f2a541" stroke-width="5" stroke-linecap="round" d="M37 37l16-15"/>
+        <circle cx="56" cy="20" r="6" fill="none" stroke="#f2a541" stroke-width="4" stroke-dasharray="28 10"/>
+        <rect x="134" y="49" width="6" height="6" rx="2" fill="#fff1c4"/><rect x="8" y="48" width="4" height="9" fill="#ff3b30"/>
+        <rect class="beacon" x="62" y="5" width="14" height="7" rx="3" fill="#ffb12b"/>
+      </g>
+      <g class="wheel" style="transform-origin:34px 64px"><circle cx="34" cy="64" r="14" fill="#07090a" stroke="#5c6662" stroke-width="2"/><path stroke="#c9d2ce" stroke-width="2.5" d="M34 57v14M27 64h14"/></g>
+      <g class="wheel" style="transform-origin:114px 64px"><circle cx="114" cy="64" r="14" fill="#07090a" stroke="#5c6662" stroke-width="2"/><path stroke="#c9d2ce" stroke-width="2.5" d="M114 57v14M107 64h14"/></g>
+    </svg>
+  </template>
+
   <script>
     // ---- Contact details: change them here and every link on the page updates. ----
     // PLACEHOLDERS: replace with the real business number and email before publishing.
@@ -444,223 +302,8 @@
       phoneText: "0700 000 000",       // as shown on the page
       email: "hello@remotegarage.example",
     };
-    (() => {
-      const wa = (text) => `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
-      const booking = (service) => [
-        service ? `Hello Remote Garage, I'd like to book: ${service}.` : "Hello Remote Garage, I'd like to book a mechanic.",
-        "",
-        ...(service ? [] : ["Service needed: "]),
-        "Car make & model: ",
-        "What's wrong: ",
-        "Location: ",
-        "Preferred date & time: ",
-        "Name: ",
-      ].join("\n");
-      document.querySelectorAll("[data-wa], [data-wa-text]").forEach((a) => {
-        a.href = "waText" in a.dataset ? wa(a.dataset.waText) : wa(booking(a.dataset.wa));
-        a.target = "_blank"; a.rel = "noopener";
-      });
-      document.querySelectorAll("[data-tel]").forEach((a) => (a.href = `tel:${CONTACT.phone}`));
-      document.querySelectorAll("[data-email]").forEach((a) => (a.href = `mailto:${CONTACT.email}`));
-      document.querySelectorAll("[data-phone-text]").forEach((s) => (s.textContent = CONTACT.phoneText));
-      document.querySelectorAll("[data-email-text]").forEach((s) => (s.textContent = CONTACT.email));
-      document.getElementById("year").textContent = new Date().getFullYear();
-    })();
   </script>
-
-  <script>
-    (() => {
-      // 54 frames from the video: the SUV parked in the rain (1-13, every 2nd frame), lifting
-      // apart into body, interior and chassis (14-47), settling (48-54, every 2nd frame).
-      // Upscaled to 816x1080 with light sharpening.
-      const FRAME_COUNT = 54;
-      const IMG_W = 816, IMG_H = 1080;
-      const BG = "#000";
-      const framePath = (i) => `frames/frame_${String(i).padStart(4, "0")}.webp`;
-
-      // Intro: rain falls on the parked SUV on page load (frames 1-13).
-      const INTRO_END = 12;
-      const INTRO_DURATION = 1800;  // ms
-
-      // Scroll progress -> frame position, after the intro.
-      const KEYS = [
-        [0.00, INTRO_END],   // parked
-        [0.12, INTRO_END],
-        [0.50, 53],          // fully apart
-        [0.66, 53],          // hold while "every part" is read
-        [0.86, INTRO_END],   // the same frames in reverse: back together
-        [1.00, INTRO_END],
-      ];
-
-      const canvas = document.getElementById("frames");
-      const ctx = canvas.getContext("2d");
-      const scrolly = document.getElementById("scrolly");
-      const stage = document.querySelector(".stage");
-      const loader = document.getElementById("loader");
-      const hint = document.getElementById("scroll-hint");
-      const nav = document.querySelector(".nav");
-      const captions = [...document.querySelectorAll(".caption")];
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      const images = new Array(FRAME_COUNT);
-      let loaded = 0, introLoaded = 0, introStarted = false;
-      let introPos = 0;           // frame position during the intro; null once it is over
-      let drawnPos = -1, drawnComplete = false, ticking = false, dpr = 1;
-
-      for (let i = 0; i < FRAME_COUNT; i++) {
-        const img = new Image();
-        img.decoding = "async";
-        img.onload = img.onerror = () => {
-          loaded++;
-          loader.textContent = `Loading ${Math.round((loaded / FRAME_COUNT) * 100)}%`;
-          if (loaded === FRAME_COUNT) loader.classList.add("done");
-          if (i <= INTRO_END && ++introLoaded === INTRO_END + 1) startIntro();
-          drawnPos = -1; requestRender();
-        };
-        img.src = framePath(i + 1);
-        images[i] = img;
-      }
-      const ready = (img) => img && img.complete && img.naturalWidth > 0;
-
-      function progress() {
-        const rect = scrolly.getBoundingClientRect();
-        const total = scrolly.offsetHeight - window.innerHeight;
-        return Math.min(1, Math.max(0, -rect.top / total));
-      }
-      function scrollPos(p) {
-        for (let k = 1; k < KEYS.length; k++) {
-          const [p0, f0] = KEYS[k - 1], [p1, f1] = KEYS[k];
-          if (p <= p1) return f0 + (f1 - f0) * ((p - p0) / (p1 - p0));
-        }
-        return KEYS[KEYS.length - 1][1];
-      }
-      const targetPos = () => (introPos !== null ? introPos : scrollPos(progress()));
-      function nearestLoaded(idx) {
-        for (let d = 0; d < FRAME_COUNT; d++)
-          for (const j of [idx - d, idx + d]) if (ready(images[j])) return images[j];
-        return null;
-      }
-
-      // Portrait (phones): frame full width under the nav, caption directly below it.
-      const NAV_H = 64, GAP = 8;
-      const CROP_TOP = 0.03, CROP_BOTTOM = 0.02;
-      let portraitRect = null;
-      function layoutPortrait(cw, ch) {
-        const sy = IMG_H * CROP_TOP, sh = IMG_H * (1 - CROP_TOP - CROP_BOTTOM);
-        const gap = GAP * dpr, top = NAV_H * dpr * 0.6, avail = ch - top;
-        const capH = Math.max(...captions.map((c) => c.offsetHeight)) * dpr;
-        let w = cw, h = w * sh / IMG_W;
-        if (h + gap + capH > avail) { h = Math.max(avail - gap - capH, ch * 0.3); w = h * IMG_W / sh; }
-        const y = top + Math.max(0, (avail - (h + gap + capH)) / 2);
-        stage.style.setProperty("--cap-top", `${(y + h + gap) / dpr}px`);
-        portraitRect = { x: (cw - w) / 2, y, w, h, sy, sh, fade: [0.06, 0.04, 0.1, 0.04] };
-      }
-
-      // Where the frame goes on screen; fade = [top, right, bottom, left] as fractions.
-      function frameRect(cw, ch) {
-        if (cw / ch >= 1) {
-          // Landscape: full-height frame in the right half, text on the left.
-          const h = ch, w = h * IMG_W / IMG_H;
-          const x = Math.max(cw * 0.42, cw - w - cw * 0.04);
-          return { x, y: 0, w, h, sy: 0, sh: IMG_H, fade: [0.08, 0.06, 0.06, 0.12] };
-        }
-        if (!portraitRect) layoutPortrait(cw, ch);
-        return portraitRect;
-      }
-
-      const buf = document.createElement("canvas");
-      const bctx = buf.getContext("2d");
-
-      function fadeEdge(x0, y0, x1, y1, f) {
-        const g = bctx.createLinearGradient(x0, y0, x1, y1);
-        g.addColorStop(0, "rgba(0,0,0,0)");
-        g.addColorStop(f, "rgba(0,0,0,1)");
-        g.addColorStop(1, "rgba(0,0,0,1)");
-        bctx.fillStyle = g;
-        bctx.fillRect(0, 0, buf.width, buf.height);
-      }
-
-      function draw(pos) {
-        const cw = canvas.width, ch = canvas.height;
-        const i = Math.floor(pos), frac = pos - i;
-        let a = images[i], b = images[i + 1];
-        if (!ready(a)) a = nearestLoaded(i);
-        if (!a) return false;
-        const blend = frac > 0.01 && ready(b) && a === images[i];
-
-        const r = frameRect(cw, ch);
-        buf.width = Math.round(r.w); buf.height = Math.round(r.h);
-        bctx.imageSmoothingEnabled = true; bctx.imageSmoothingQuality = "high";
-        bctx.globalCompositeOperation = "source-over"; bctx.globalAlpha = 1;
-        bctx.drawImage(a, 0, r.sy, IMG_W, r.sh, 0, 0, buf.width, buf.height);
-        if (blend) {           // crossfade to the next frame for smooth motion
-          bctx.globalAlpha = frac;
-          bctx.drawImage(b, 0, r.sy, IMG_W, r.sh, 0, 0, buf.width, buf.height);
-          bctx.globalAlpha = 1;
-        }
-        // Feather the edges into the black page.
-        const [ft, fr, fb, fl] = r.fade, W = buf.width, H = buf.height;
-        bctx.globalCompositeOperation = "destination-in";
-        fadeEdge(0, 0, 0, H, ft); fadeEdge(0, H, 0, 0, fb);
-        fadeEdge(0, 0, W, 0, fl); fadeEdge(W, 0, 0, 0, fr);
-        bctx.globalCompositeOperation = "source-over";
-
-        ctx.fillStyle = BG;
-        ctx.fillRect(0, 0, cw, ch);
-        ctx.drawImage(buf, Math.round(r.x), Math.round(r.y));
-        return a === images[i] && (frac <= 0.01 || blend);
-      }
-
-      function render() {
-        ticking = false;
-        const p = progress(), pos = targetPos();
-        if (Math.abs(pos - drawnPos) > 0.005 || !drawnComplete) {
-          drawnComplete = draw(pos);
-          drawnPos = pos;
-        }
-        nav.classList.toggle("solid", scrolly.getBoundingClientRect().bottom <= nav.offsetHeight);
-        hint.style.opacity = p > 0.02 ? 0 : 1;
-        for (const c of captions) c.classList.toggle("active", p >= +c.dataset.from && p < +c.dataset.to);
-      }
-      function requestRender() {
-        if (!ticking) { ticking = true; requestAnimationFrame(render); }
-      }
-
-      function startIntro() {
-        if (introStarted || introPos === null) return;
-        introStarted = true;
-        if (reduceMotion) { introPos = null; return requestRender(); }
-        let t0 = null;
-        const step = (now) => {
-          if (introPos === null) return;            // cancelled by scrolling
-          if (t0 === null) t0 = now;
-          const t = Math.min(1, (now - t0) / INTRO_DURATION);
-          introPos = t * INTRO_END;   // steady: only the rain moves
-          render();
-          if (t < 1) requestAnimationFrame(step); else { introPos = null; render(); }
-        };
-        requestAnimationFrame(step);
-      }
-
-      function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(canvas.clientWidth * dpr);
-        canvas.height = Math.round(canvas.clientHeight * dpr);
-        portraitRect = null;
-        if (canvas.width / canvas.height < 1) layoutPortrait(canvas.width, canvas.height);
-        else stage.style.removeProperty("--cap-top");
-        drawnPos = -1;
-        render();
-      }
-
-      window.addEventListener("scroll", () => {
-        if (introPos !== null && progress() > 0) introPos = null;   // scrolling takes over
-        requestRender();
-      }, { passive: true });
-      window.addEventListener("resize", resize);
-      if (progress() > 0) introPos = null;     // opened part-way down: skip the intro
-      resize();
-    })();
-  </script>
+  <script src="assets/site.js"></script>
+  <script src="assets/hero.js"></script>
 </body>
 </html>
