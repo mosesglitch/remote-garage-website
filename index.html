@@ -7,241 +7,258 @@
   <meta name="description" content="Remote Garage: mobile car repair and servicing at your home, office or roadside. Diagnostics, servicing, brakes, batteries, suspension and pre-purchase inspections." />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
-  <link rel="preload" as="image" href="frames/frame_0001.webp" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Sora:wght@600..800&display=swap" />
+  <link rel="preload" as="image" href="assets/city.webp" />
   <link rel="stylesheet" href="assets/styles.css" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <header class="nav">
-    <a class="logo" href="#" aria-label="Remote Garage home"><img src="assets/logo.svg" alt="" width="36" height="36" /><span>Remote <b>Garage</b></span></a>
+    <a class="logo" href="#scrolly" aria-label="Remote Garage home"><img src="assets/logo.svg" alt="" width="36" height="36" /><span>Remote <b>Garage</b></span></a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
-    <nav class="nav-links" id="menu">
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="#scrolly" class="current">Home</a>
       <a href="#services">Services</a>
       <a href="#how">How it works</a>
+      <a href="#why">Why us</a>
       <a href="#faq">FAQ</a>
-      <a class="btn primary cta" href="#" data-wa="">Book a mechanic</a>
     </nav>
+    <a class="btn primary cta" href="#contact"><span>Book <span class="full">a mechanic</span><span class="short">now</span></span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     <span class="progress" aria-hidden="true"></span>
   </header>
 
-  <!-- Scroll-driven frame animation: the parked SUV comes apart, then goes back together -->
-  <section class="scrolly" id="scrolly">
-    <div class="stage">
-      <canvas id="frames" role="img" aria-label="A dark green SUV parked on a wet road at night lifts apart into its body, interior and chassis, then goes back together"></canvas>
+  <main>
+    <!-- Scroll-driven frame animation: the parked SUV comes apart, then goes back together -->
+    <section class="scrolly" id="scrolly" aria-label="Mobile mechanic service">
+      <div class="stage">
+        <div class="city" aria-hidden="true"><img src="assets/city.webp" alt="" width="1672" height="941" fetchpriority="high" /></div>
+        <canvas id="frames" role="img" aria-label="A dark green SUV parked on a wet road at night lifts apart into its body, interior and chassis, then goes back together"></canvas>
 
-      <div class="caption" data-from="0" data-to="0.16">
-        <div class="eyebrow">Mobile mechanics <span class="status" data-status hidden></span></div>
-        <h1>The garage that<br /><em>comes to you</em>.</h1>
-        <p>Repairs, servicing and diagnostics at your home, office or roadside. No towing, no waiting rooms.</p>
-        <div class="hero-cta">
-          <a class="btn primary" href="#" data-wa="">Book a mechanic</a>
-          <a class="btn" href="#" data-wa-text="Hello Remote Garage, I have a question about my car.">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
-            Chat on WhatsApp</a>
+        <div class="caption active">
+          <div class="eyebrow">Mobile mechanics</div>
+          <h1>The garage that<br /><em>comes to you.</em></h1>
+          <p>Expert car repairs, servicing and diagnostics at your home, office or roadside.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#contact">Book a mechanic <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a class="btn" href="#" data-wa-text="Hello Remote Garage, I have a question about my car.">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+              <span><span class="long">Chat on </span>WhatsApp</span></a>
+          </div>
+        </div>
+        <div class="caption" inert>
+          <div class="eyebrow">On-site diagnostics</div>
+          <h2>Find the fault.<br /><em>Get it fixed.</em></h2>
+          <p>From a warning light to a knock in the engine, we’ll check your car where it’s parked.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#services">View services <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+          </div>
+        </div>
+        <div class="caption" inert>
+          <div class="eyebrow">Repairs &amp; servicing</div>
+          <h2>Back on<br /><em>the road.</em></h2>
+          <p>Agree on a quote before work starts. Pay when the job is done.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#contact">Book a mechanic <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a class="btn" href="#" data-tel>Call us</a>
+          </div>
+        </div>
+
+        <canvas id="life" aria-hidden="true"></canvas>
+        <div class="spots" id="spots" aria-label="Tap a part to book that repair">
+          <a href="#" data-wa="Battery &amp; electrical" data-x="45" data-y="345" class="r"><i></i><span>Electrics</span></a>
+          <a href="#" data-wa="Diagnostics" data-x="165" data-y="550" class="r"><i></i><span>Diagnostics</span></a>
+          <a href="#" data-wa="Servicing" data-x="110" data-y="738" class="r"><i></i><span>Engine service</span></a>
+          <a href="#" data-wa="Brakes" data-x="146" data-y="848" class="r"><i></i><span>Brakes</span></a>
+          <a href="#" data-wa="Suspension &amp; steering" data-x="662" data-y="772" class="l"><i></i><span>Suspension</span></a>
+        </div>
+
+        <div class="controls">
+          <a class="scroll-hint" href="#services"><span class="mouse"></span>Scroll to explore</a>
+          <div class="scenes" role="group" aria-label="Explore the car">
+            <div class="counter" aria-live="polite" aria-atomic="true">
+              <b id="scene-number">01</b><span class="track"></span><span>03</span>
+            </div>
+            <button type="button" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+            <button type="button" id="next" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+          </div>
         </div>
       </div>
-      <div class="caption" data-from="0.3" data-to="0.64">
-        <div class="eyebrow">Engine &middot; Brakes &middot; Suspension &middot; Electrics</div>
-        <h2>We check <em>every part</em>, on site.</h2>
-        <p>Our mechanics carry diagnostic scanners, tools and common parts, so most jobs are finished in a single visit.</p>
-        <div class="hero-cta">
-          <a class="btn primary" href="#services">View services</a>
+    </section>
+
+    <section class="content" id="services">
+      <div class="section-eyebrow">Services</div>
+      <h2>How can we help?</h2>
+      <p class="lead">Tell us what your car is doing and where it is. We'll send a mechanic with the right tools and parts.</p>
+      <div class="services">
+        <div class="service">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 12l3-3 2 2 4-4M8 20h8M12 16v4"/></svg>
+          <h3>Diagnostics</h3>
+          <p>Computer scan for warning lights and fault codes, plus a hands-on check to find the real cause.</p>
+          <a href="#" data-wa="Diagnostics">Book <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <div class="service">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>
+          <h3>Servicing</h3>
+          <p>Oil and filter changes, minor and major services, fluids and plugs, done on your driveway.</p>
+          <a href="#" data-wa="Servicing">Book <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <div class="service">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3.5v3M20.5 12h-3M12 20.5v-3M3.5 12h3"/></svg>
+          <h3>Brakes</h3>
+          <p>Pads, discs, shoes, fluid and brake lines, for squealing, grinding or a soft pedal.</p>
+          <a href="#" data-wa="Brakes">Book <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <div class="service">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5h3v2M14 7V5h3v2M7 13h3M15.5 11.5v3M14 13h3"/></svg>
+          <h3>Battery &amp; electrical</h3>
+          <p>Jump starts, battery testing and replacement, alternators, starters, lights and wiring faults.</p>
+          <a href="#" data-wa="Battery & electrical">Book <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <div class="service">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8M8 21h8M12 3v2l-4 2 8 2.5-8 2.5 8 2.5-8 2.5 4 2v2"/></svg>
+          <h3>Suspension &amp; steering</h3>
+          <p>Shocks, bushes, ball joints and tie rods, for knocks, pulling or an unsettled ride.</p>
+          <a href="#" data-wa="Suspension & steering">Book <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <div class="service">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5l2 2 3.5-3.5"/></svg>
+          <h3>Pre-purchase inspection</h3>
+          <p>Buying a used car? We inspect it where the seller keeps it and give you a written report.</p>
+          <a href="#" data-wa="Pre-purchase inspection">Book <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <div class="service">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L2.5 20h19L12 3.5z"/><path d="M12 10v4.5M12 17.2v.1"/></svg>
+          <h3>Breakdowns</h3>
+          <p>Won't start, overheating or stranded? Send us your location and we'll come out to you.</p>
+          <a href="#" data-wa="Breakdown help">Get help <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <div class="service">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15V9.5L5 6h8l3 3.5h3.5A1.5 1.5 0 0 1 21 11v4"/><path d="M3 15h18"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg>
+          <h3>Fleet maintenance</h3>
+          <p>Scheduled servicing for company cars and vans at your premises, with records for every vehicle.</p>
+          <a href="#" data-wa="Fleet maintenance">Enquire <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </div>
       </div>
-      <div class="caption" data-from="0.84" data-to="1.01">
-        <div class="eyebrow">Fixed where it stands</div>
-        <h2>Back on the road, <em>without the tow truck</em>.</h2>
-        <p>You get a clear quote before any work starts, and you pay when the job is done.</p>
-        <div class="hero-cta">
-          <a class="btn primary" href="#" data-wa="">Book a mechanic</a>
-          <a class="btn" href="#" data-tel>Call us</a>
+    </section>
+
+    <section class="content" id="how">
+      <div class="section-eyebrow">How it works</div>
+      <h2>From booking to repair</h2>
+      <div class="road" aria-hidden="true">
+        <div class="rig">
+          <svg viewBox="0 0 150 84">
+            <path class="beam" fill="url(#beam)" d="M138 52L240 34v40z"/>
+            <defs><linearGradient id="beam"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></linearGradient></defs>
+            <g class="chassis">
+              <path fill="#0f4a3b" stroke="#2fbf8f" stroke-width="1.5" d="M8 20q0-8 8-8h80q6 0 10 5l16 20 14 5q4 2 4 7v14H8z"/>
+              <path fill="#bfe3f2" d="M94 19h6l15 19H94z"/>
+              <path fill="#ffb226" d="M8 46h84v5H8z"/>
+              <path fill="none" stroke="#ffb226" stroke-width="5" stroke-linecap="round" d="M37 37l16-15"/>
+              <circle cx="56" cy="20" r="6" fill="none" stroke="#ffb226" stroke-width="4" stroke-dasharray="28 10"/>
+              <rect x="134" y="49" width="6" height="6" rx="2" fill="#fff1c4"/><rect x="8" y="48" width="4" height="9" fill="#ff3b30"/>
+              <rect class="beacon" x="62" y="5" width="14" height="7" rx="3" fill="#ffb12b"/>
+            </g>
+            <g class="wheel" style="transform-origin:34px 64px"><circle cx="34" cy="64" r="14" fill="#07090a" stroke="#5c6662" stroke-width="2"/><path stroke="#c9d2ce" stroke-width="2.5" d="M34 57v14M27 64h14"/></g>
+            <g class="wheel" style="transform-origin:114px 64px"><circle cx="114" cy="64" r="14" fill="#07090a" stroke="#5c6662" stroke-width="2"/><path stroke="#c9d2ce" stroke-width="2.5" d="M114 57v14M107 64h14"/></g>
+          </svg>
         </div>
       </div>
-
-      <canvas id="life" aria-hidden="true"></canvas>
-      <div class="spots" id="spots" aria-label="Tap a part to book that repair">
-        <a href="#" data-wa="Battery &amp; electrical" data-x="45" data-y="345" class="r"><i></i><span>Electrics</span></a>
-        <a href="#" data-wa="Diagnostics" data-x="165" data-y="550" class="r"><i></i><span>Diagnostics</span></a>
-        <a href="#" data-wa="Servicing" data-x="110" data-y="738" class="r"><i></i><span>Engine service</span></a>
-        <a href="#" data-wa="Brakes" data-x="146" data-y="848" class="r"><i></i><span>Brakes</span></a>
-        <a href="#" data-wa="Suspension &amp; steering" data-x="662" data-y="772" class="l"><i></i><span>Suspension</span></a>
-      </div>
-
-      <div class="loader" id="loader">Loading 0%</div>
-      <div class="scroll-hint" id="scroll-hint"><span></span>Scroll</div>
-    </div>
-  </section>
-
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track"><div><span>Diagnostics</span><span>Servicing</span><span>Brakes</span><span>Battery &amp; electrical</span><span>Suspension &amp; steering</span><span>Pre-purchase inspection</span><span>Breakdowns</span><span>Fleet maintenance</span></div><div><span>Diagnostics</span><span>Servicing</span><span>Brakes</span><span>Battery &amp; electrical</span><span>Suspension &amp; steering</span><span>Pre-purchase inspection</span><span>Breakdowns</span><span>Fleet maintenance</span></div></div>
-  </div>
-
-  <section class="content" id="services">
-    <div class="section-eyebrow">Services</div>
-    <h2>Everything a workshop does, at your door</h2>
-    <p class="lead">Tell us what your car is doing and where it is. We'll send a mechanic with the right tools and parts.</p>
-    <div class="services">
-      <div class="service">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 12l3-3 2 2 4-4M8 20h8M12 16v4"/></svg>
-        <h3>Diagnostics</h3>
-        <p>Computer scan for warning lights and fault codes, plus a hands-on check to find the real cause.</p>
-        <a href="#" data-wa="Diagnostics">Book &rarr;</a>
-      </div>
-      <div class="service">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>
-        <h3>Servicing</h3>
-        <p>Oil and filter changes, minor and major services, fluids and plugs, done on your driveway.</p>
-        <a href="#" data-wa="Servicing">Book &rarr;</a>
-      </div>
-      <div class="service">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3.5v3M20.5 12h-3M12 20.5v-3M3.5 12h3"/></svg>
-        <h3>Brakes</h3>
-        <p>Pads, discs, shoes, fluid and brake lines, for squealing, grinding or a soft pedal.</p>
-        <a href="#" data-wa="Brakes">Book &rarr;</a>
-      </div>
-      <div class="service">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5h3v2M14 7V5h3v2M7 13h3M15.5 11.5v3M14 13h3"/></svg>
-        <h3>Battery &amp; electrical</h3>
-        <p>Jump starts, battery testing and replacement, alternators, starters, lights and wiring faults.</p>
-        <a href="#" data-wa="Battery & electrical">Book &rarr;</a>
-      </div>
-      <div class="service">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8M8 21h8M12 3v2l-4 2 8 2.5-8 2.5 8 2.5-8 2.5 4 2v2"/></svg>
-        <h3>Suspension &amp; steering</h3>
-        <p>Shocks, bushes, ball joints and tie rods, for knocks, pulling or an unsettled ride.</p>
-        <a href="#" data-wa="Suspension & steering">Book &rarr;</a>
-      </div>
-      <div class="service">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5l2 2 3.5-3.5"/></svg>
-        <h3>Pre-purchase inspection</h3>
-        <p>Buying a used car? We inspect it where the seller keeps it and give you a written report.</p>
-        <a href="#" data-wa="Pre-purchase inspection">Book &rarr;</a>
-      </div>
-      <div class="service">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L2.5 20h19L12 3.5z"/><path d="M12 10v4.5M12 17.2v.1"/></svg>
-        <h3>Breakdowns</h3>
-        <p>Won't start, overheating or stranded? Send us your location and we'll come out to you.</p>
-        <a href="#" data-wa="Breakdown help">Get help &rarr;</a>
-      </div>
-      <div class="service">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15V9.5L5 6h8l3 3.5h3.5A1.5 1.5 0 0 1 21 11v4"/><path d="M3 15h18"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg>
-        <h3>Fleet maintenance</h3>
-        <p>Scheduled servicing for company cars and vans at your premises, with records for every vehicle.</p>
-        <a href="#" data-wa="Fleet maintenance">Enquire &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="content" id="how">
-    <div class="section-eyebrow">How it works</div>
-    <h2>Three steps, no garage visit</h2>
-    <div class="road" aria-hidden="true"><div class="rig" data-van></div></div>
-    <div class="steps">
-      <div class="step">
-        <h3>Tell us the problem</h3>
-        <p>Message us on WhatsApp or call with your car's make, model, the issue and your location.</p>
-      </div>
-      <div class="step">
-        <h3>Agree a quote</h3>
-        <p>We confirm the price and a time that suits you before anyone sets off.</p>
-      </div>
-      <div class="step">
-        <h3>We fix it where it stands</h3>
-        <p>A mechanic arrives with the tools and parts, explains the work, and you pay when it's done.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="content" id="why">
-    <div class="split">
-      <div>
-        <div class="section-eyebrow">Why Remote Garage</div>
-        <h2>A full workshop, minus the workshop</h2>
-        <ul class="checks">
-          <li><div><strong>Save the day you'd lose at a garage</strong><span>Keep working or stay home while we work on your car outside.</span></div></li>
-          <li><div><strong>See exactly what's wrong</strong><span>We show you the fault and the old parts, so you know what you're paying for.</span></div></li>
-          <li><div><strong>No surprise bills</strong><span>The quote is agreed first. If we find something else, we ask before doing it.</span></div></li>
-          <li><div><strong>Quality parts</strong><span>Genuine or reputable aftermarket parts, your choice, with the receipt.</span></div></li>
-        </ul>
-      </div>
-      <figure>
-        <img src="assets/suv-exploded.webp" alt="An SUV separated into its body, interior, chassis, gearbox parts and wheels" width="960" height="1200" loading="lazy" />
-      </figure>
-    </div>
-  </section>
-
-  <section class="content" id="faq">
-    <div class="section-eyebrow">FAQ</div>
-    <h2>Questions people ask</h2>
-    <div class="faq">
-      <details>
-        <summary>Where do you work?</summary>
-        <p>Anywhere your car is parked safely: at home, at the office, or at the roadside. Send us your location on WhatsApp and we'll confirm.</p>
-      </details>
-      <details>
-        <summary>What can't be done on site?</summary>
-        <p>Most servicing, diagnostics and part replacements can. Major jobs such as gearbox rebuilds or engine overhauls need a workshop lift; we'll tell you up front and can arrange it for you.</p>
-      </details>
-      <details>
-        <summary>How do I pay?</summary>
-        <p>You pay when the job is finished, by mobile money, card or bank transfer.</p>
-      </details>
-      <details>
-        <summary>Can I supply my own parts?</summary>
-        <p>Yes. Tell us when you book, and we'll check the parts are right for your car before starting.</p>
-      </details>
-      <details>
-        <summary>Which cars do you work on?</summary>
-        <p>Saloons, hatchbacks, SUVs, pickups and vans, petrol and diesel. Tell us the make and model when you book.</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="content" id="contact">
-    <div class="section-eyebrow">Book a mechanic</div>
-    <h2>Car trouble? We're on our way.</h2>
-    <p class="lead">Tell us what your car is doing and we'll write the WhatsApp message for you. Send it, and we'll reply with a quote and the earliest time we can be there.</p>
-    <div class="booking">
-      <form class="planner" id="planner" onsubmit="return false">
-        <fieldset>
-          <legend>What's your car doing?</legend>
-          <div class="picks"><label><input type="checkbox" name="symptom" value="Warning light on" data-service="Diagnostics" /><span>Warning light on</span></label><label><input type="checkbox" name="symptom" value="Won&rsquo;t start" data-service="Breakdown help" /><span>Won&rsquo;t start</span></label><label><input type="checkbox" name="symptom" value="Overheating" data-service="Breakdown help" /><span>Overheating</span></label><label><input type="checkbox" name="symptom" value="Brakes squeal or grind" data-service="Brakes" /><span>Brakes squeal or grind</span></label><label><input type="checkbox" name="symptom" value="Knocking or pulling" data-service="Suspension &amp; steering" /><span>Knocking or pulling</span></label><label><input type="checkbox" name="symptom" value="Battery or lights" data-service="Battery &amp; electrical" /><span>Battery or lights</span></label><label><input type="checkbox" name="symptom" value="Due for service" data-service="Servicing" /><span>Due for service</span></label><label><input type="checkbox" name="symptom" value="Buying a used car" data-service="Pre-purchase inspection" /><span>Buying a used car</span></label></div>
-        </fieldset>
-        <p class="suggest" id="suggest" aria-live="polite">Pick all that apply.</p>
-        <div class="fields">
-          <label>Car make &amp; model<input name="car" type="text" placeholder="e.g. Toyota RAV4, 2016" /></label>
-          <label>Your name<input name="who" type="text" autocomplete="name" placeholder="Name" /></label>
-          <label class="wide">Where is the car?<input name="place" type="text" placeholder="Estate, street or landmark" /></label>
-          <label class="wide">Preferred date &amp; time<input name="when" type="datetime-local" /></label>
+      <div class="steps">
+        <div class="step">
+          <h3>Tell us the problem</h3>
+          <p>Message us on WhatsApp or call with your car's make and model, the issue and your location.</p>
         </div>
-        <button type="button" class="btn locate" id="locate">&#9673; Add my current location</button>
-      </form>
-      <div class="phone">
-        <div class="phone-head"><img src="assets/logo.svg" alt="" width="38" height="38" /><span><b>Remote Garage</b><em data-status hidden></em></span></div>
-        <div class="bubble" id="preview" aria-live="polite"></div>
-        <div class="actions">
-          <a class="btn wa" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Send on WhatsApp</a>
-          <a class="btn" href="#" data-tel>Call <span data-phone-text></span></a>
+        <div class="step">
+          <h3>Agree a quote</h3>
+          <p>We confirm the price and a time that suits you before anyone sets off.</p>
+        </div>
+        <div class="step">
+          <h3>We fix it where it stands</h3>
+          <p>A mechanic arrives with the tools and parts, explains the work, and you pay when it's done.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <div class="night" aria-hidden="true">
-    <div class="moon"></div>
-    <div class="skyline"></div>
-    <div class="lamps"><i></i><i></i><i></i><i></i></div>
-    <div class="tarmac"></div>
-    <div class="rig driver" data-van></div>
-  </div>
+    <section class="content" id="why">
+      <div class="split">
+        <div>
+          <div class="section-eyebrow">Why Remote Garage</div>
+          <h2>Car care on your terms</h2>
+          <ul class="checks">
+            <li><div><strong>Keep your day on track</strong><span>Keep working or stay home while we work on your car outside.</span></div></li>
+            <li><div><strong>See exactly what's wrong</strong><span>We show you the fault and the old parts, so you know what you're paying for.</span></div></li>
+            <li><div><strong>No surprise bills</strong><span>The quote is agreed first. If we find something else, we ask before doing it.</span></div></li>
+            <li><div><strong>Quality parts</strong><span>Genuine or reputable aftermarket parts, your choice, with the receipt.</span></div></li>
+          </ul>
+        </div>
+        <figure>
+          <img src="assets/mechanic.webp" alt="A mobile mechanic working under the hood of an SUV on a driveway" width="1122" height="1402" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="content" id="faq">
+      <div class="section-eyebrow">FAQ</div>
+      <h2>Common questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Where do you work?</summary>
+          <p>We work at your home, office or roadside, wherever you can park safely. Send us your location on WhatsApp and we'll confirm.</p>
+        </details>
+        <details>
+          <summary>What can't be done on site?</summary>
+          <p>We handle most servicing, diagnostics and part replacements on site. For major work like a gearbox rebuild or engine overhaul, we can arrange a workshop visit.</p>
+        </details>
+        <details>
+          <summary>How do I pay?</summary>
+          <p>You pay when the job is finished, by mobile money, card or bank transfer.</p>
+        </details>
+        <details>
+          <summary>Can I supply my own parts?</summary>
+          <p>Yes. Tell us when you book, and we'll check the parts are right for your car before starting.</p>
+        </details>
+        <details>
+          <summary>Which cars do you work on?</summary>
+          <p>Saloons, hatchbacks, SUVs, pickups and vans, petrol and diesel. Tell us the make and model when you book.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="content" id="contact">
+      <div class="section-eyebrow">Book a mechanic</div>
+      <h2>Request a quote</h2>
+      <p class="lead">Fill in your details and check the message before sending it on WhatsApp. We’ll reply with a quote and the earliest available time.</p>
+      <div class="booking">
+        <form class="planner" id="planner" onsubmit="return false">
+          <fieldset>
+            <legend>What's your car doing?</legend>
+            <div class="picks"><label><input type="checkbox" name="symptom" value="Warning light on" data-service="Diagnostics" /><span>Warning light on</span></label><label><input type="checkbox" name="symptom" value="Won&rsquo;t start" data-service="Breakdown help" /><span>Won&rsquo;t start</span></label><label><input type="checkbox" name="symptom" value="Overheating" data-service="Breakdown help" /><span>Overheating</span></label><label><input type="checkbox" name="symptom" value="Brakes squeal or grind" data-service="Brakes" /><span>Brakes squeal or grind</span></label><label><input type="checkbox" name="symptom" value="Knocking or pulling" data-service="Suspension &amp; steering" /><span>Knocking or pulling</span></label><label><input type="checkbox" name="symptom" value="Battery or lights" data-service="Battery &amp; electrical" /><span>Battery or lights</span></label><label><input type="checkbox" name="symptom" value="Due for service" data-service="Servicing" /><span>Due for service</span></label><label><input type="checkbox" name="symptom" value="Buying a used car" data-service="Pre-purchase inspection" /><span>Buying a used car</span></label></div>
+          </fieldset>
+          <p class="suggest" id="suggest" aria-live="polite">Pick all that apply.</p>
+          <div class="fields">
+            <label>Car make &amp; model<input name="car" type="text" placeholder="e.g. Toyota RAV4, 2016" /></label>
+            <label>Your name<input name="who" type="text" autocomplete="name" placeholder="Name" /></label>
+            <label class="wide">Where is the car?<input name="place" type="text" placeholder="Estate, street or landmark" /></label>
+            <label class="wide">Preferred date &amp; time<input name="when" type="datetime-local" /></label>
+          </div>
+          <button type="button" class="btn locate" id="locate">&#9673; Add my current location</button>
+        </form>
+        <div class="phone">
+          <div class="phone-head"><img src="assets/logo.svg" alt="" width="38" height="38" /><span><b>Remote Garage</b><em data-status hidden></em></span></div>
+          <div class="bubble" id="preview" aria-live="polite"></div>
+          <div class="actions">
+            <a class="btn wa" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Send on WhatsApp</a>
+            <a class="btn" href="#" data-tel>Call <span data-phone-text></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <a class="logo" href="#"><img src="assets/logo.svg" alt="" width="36" height="36" /><span>Remote <b>Garage</b></span></a>
+        <a class="logo" href="#scrolly" aria-label="Remote Garage home"><img src="assets/logo.svg" alt="" width="36" height="36" /><span>Remote <b>Garage</b></span></a>
         <p>Mobile mechanics for repairs, servicing and diagnostics, wherever your car is.</p>
       </div>
       <nav class="footer-col" aria-label="Services">
@@ -274,24 +291,6 @@
   <a class="wa-float" href="#" data-wa-text="Hello Remote Garage, I have a question about my car." aria-label="Chat on WhatsApp">
     <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
   </a>
-
-  <template id="van">
-    <svg viewBox="0 0 150 84">
-      <path class="beam" fill="url(#beam)" d="M138 52L240 34v40z"/>
-      <defs><linearGradient id="beam"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></linearGradient></defs>
-      <g class="chassis">
-        <path fill="#0f4a3b" stroke="#2fbf8f" stroke-width="1.5" d="M8 20q0-8 8-8h80q6 0 10 5l16 20 14 5q4 2 4 7v14H8z"/>
-        <path fill="#bfe3f2" d="M94 19h6l15 19H94z"/>
-        <path fill="#f2a541" d="M8 46h84v5H8z"/>
-        <path fill="none" stroke="#f2a541" stroke-width="5" stroke-linecap="round" d="M37 37l16-15"/>
-        <circle cx="56" cy="20" r="6" fill="none" stroke="#f2a541" stroke-width="4" stroke-dasharray="28 10"/>
-        <rect x="134" y="49" width="6" height="6" rx="2" fill="#fff1c4"/><rect x="8" y="48" width="4" height="9" fill="#ff3b30"/>
-        <rect class="beacon" x="62" y="5" width="14" height="7" rx="3" fill="#ffb12b"/>
-      </g>
-      <g class="wheel" style="transform-origin:34px 64px"><circle cx="34" cy="64" r="14" fill="#07090a" stroke="#5c6662" stroke-width="2"/><path stroke="#c9d2ce" stroke-width="2.5" d="M34 57v14M27 64h14"/></g>
-      <g class="wheel" style="transform-origin:114px 64px"><circle cx="114" cy="64" r="14" fill="#07090a" stroke="#5c6662" stroke-width="2"/><path stroke="#c9d2ce" stroke-width="2.5" d="M114 57v14M107 64h14"/></g>
-    </svg>
-  </template>
 
   <script>
     // ---- Contact details: change them here and every link on the page updates. ----

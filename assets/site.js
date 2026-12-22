@@ -15,6 +15,9 @@
 
   document.querySelectorAll("[data-wa], [data-wa-text]").forEach((a) => {
     a.href = "waText" in a.dataset ? wa(a.dataset.waText) : wa(booking({ service: a.dataset.wa }));
+    if (a.matches(".service a")) {
+      a.setAttribute("aria-label", a.textContent.trim() + " · " + a.dataset.wa + " on WhatsApp");
+    }
     a.target = "_blank";
     a.rel = "noopener";
   });
@@ -68,12 +71,18 @@
   form.addEventListener("input", compose);
   form.addEventListener("change", () => { compose(); pop(); });
   locate.addEventListener("click", () => {
+    if (pin) {
+      pin = "";
+      locate.textContent = "Add my current location";
+      compose();
+      return;
+    }
     if (!navigator.geolocation) { locate.textContent = "Location isn't available here"; return; }
     locate.textContent = "Finding you…";
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
         pin = `https://maps.google.com/?q=${coords.latitude.toFixed(5)},${coords.longitude.toFixed(5)}`;
-        locate.textContent = "✓ Location added";
+        locate.textContent = "Remove my location";
         compose();
         pop();
       },
@@ -92,10 +101,6 @@
     });
   });
 
-  // Vans
-  const van = document.getElementById("van");
-  document.querySelectorAll("[data-van]").forEach((el) => el.append(van.content.cloneNode(true)));
-
   // Mobile menu
   const nav = document.querySelector(".nav");
   const menuButton = nav.querySelector(".menu-btn");
@@ -105,11 +110,23 @@
   };
   menuButton.addEventListener("click", () => setMenu(!nav.classList.contains("menu-open")));
   nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
-  addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("menu-open")) {
+      setMenu(false);
+      menuButton.focus();
+    }
+  });
+
+  document.addEventListener("click", e => {
+    if (!nav.contains(e.target)) setMenu(false);
+  });
+  nav.addEventListener("focusout", e => {
+    if (e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false);
+  });
 
   // Scroll: progress bar, current section, and the van driving through the steps
   const bar = nav.querySelector(".progress");
-  const links = [...nav.querySelectorAll('.nav-links a:not(.cta)')];
+  const links = [...nav.querySelectorAll(".nav-links a")];
   const road = document.querySelector(".road");
   const steps = [...document.querySelectorAll(".step")];
   const floating = document.querySelector(".wa-float");
@@ -124,12 +141,13 @@
     }
     const drive = Math.min(1, Math.max(0, (innerHeight * 0.85 - road.getBoundingClientRect().top) / (innerHeight * 0.6)));
     road.style.setProperty("--drive", drive);
-    road.style.setProperty("--turn", `${drive * (road.clientWidth / 116) * 300}deg`);
+    road.style.setProperty("--turn", `${drive * (road.clientWidth / 102) * 300}deg`);
     steps.forEach((s, i) => s.classList.toggle("lit", drive > 0.02 + i * 0.4));
     // keep the floating button out of the way where the page already offers WhatsApp
     const c = contact.getBoundingClientRect();
-    const overHero = innerHeight > innerWidth && scrolly.getBoundingClientRect().bottom > innerHeight * 0.9;
-    floating.classList.toggle("away", overHero || (c.top < innerHeight * 0.6 && c.bottom > innerHeight * 0.4));
+    const overHero = scrolly.getBoundingClientRect().bottom > innerHeight * 0.75;
+    nav.classList.toggle("solid", scrollY > 24);
+    floating.classList.toggle("away", overHero || c.top < innerHeight * 0.9);
   }
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
@@ -144,7 +162,7 @@
     let n = 0;
     for (const e of entries) {
       if (!e.isIntersecting) continue;
-      e.target.style.setProperty("--delay", `${n++ * 0.08}s`);
+      e.target.style.setProperty("--delay", `${Math.min(n++, 4) * 0.06}s`);
       e.target.classList.add("in");
       revealer.unobserve(e.target);
     }
